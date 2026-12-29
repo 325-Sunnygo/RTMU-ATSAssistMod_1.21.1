@@ -1,4 +1,5 @@
-//RTMU-ATSAssistMod_1.21.1 (Fabric) — 本家 ATSAssistMod の移植。RTMU 本体に依存する別 jar。
+// Fabric 版。ソースと素材は ../src/main を NeoForge 版と共用し、ここには入口だけを置く。
+// ビルドは RTMU 本体の fabric/ から行う (本体の fabric/settings.gradle がこのフォルダを読み込む)。
 plugins {
     id 'fabric-loom'
     id 'java-library'
@@ -15,13 +16,19 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    //本体と同じ mojmap。バニラ参照を書き換えずに済む
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
-    //RTMU 本体のクラス (EntityTrainBase / TrainState / net.neoforged シム) をコンパイル参照。
-    //実行時は mods フォルダの RTMU jar が提供する。
-    compileOnly rootProject
+    // 実行時は mods フォルダの RTMU 本体が提供する
+    compileOnly project(path: ':', configuration: 'namedElements')
+}
+
+sourceSets.main {
+    java.srcDir '../src/main/java'
+    resources {
+        srcDir '../src/main/resources'
+        exclude 'META-INF/**'
+    }
 }
 
 processResources {
@@ -31,7 +38,11 @@ processResources {
     }
 }
 
+jar {
+    from('../LICENSE')
+}
+
 tasks.withType(JavaCompile).configureEach {
-    it.options.encoding = 'UTF-8'
-    it.options.release = 21
+    options.encoding = 'UTF-8'
+    options.release = 21
 }

@@ -12,8 +12,14 @@
     "main": ["jp.kaiz.atsassistmod.fabric.AtsaFabricInit"],
     "client": ["jp.kaiz.atsassistmod.fabric.AtsaFabricClientInit"]
   },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/class_827": ["net/neoforged/neoforge/client/extensions/IBlockEntityRendererExtension<TT;>"]
+    }
+  },
   "depends": {
     "fabricloader": ">=0.16",
+    "fabric-api": "*",
     "minecraft": "1.21.1",
     "java": ">=21",
     "realtrainmodunofficial": "*"
