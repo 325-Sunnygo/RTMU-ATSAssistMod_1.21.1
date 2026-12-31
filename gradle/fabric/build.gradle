@@ -1,11 +1,11 @@
-// Fabric 版。ソースと素材は ../src/main を NeoForge 版と共用し、ここには入口だけを置く。
-// ビルドは RTMU 本体の fabric/ から行う (本体の fabric/settings.gradle がこのフォルダを読み込む)。
+// Fabric 専用の入口と NeoForge 側の共通ソースを組み合わせる。
+// RTMU 本体の gradle/fabric/settings.gradle がこのフォルダを読み込む。
 plugins {
     id 'fabric-loom'
     id 'java-library'
 }
 
-version = '1.1.0'
+version = '1.1.1'
 group = 'jp.kaiz.atsassistmod'
 
 base {
@@ -24,9 +24,9 @@ dependencies {
 }
 
 sourceSets.main {
-    java.srcDir '../src/main/java'
+    java.setSrcDirs(['../../fabric/src/main/java', '../../neoforge/src/main/java'])
     resources {
-        srcDir '../src/main/resources'
+        setSrcDirs(['../../fabric/src/main/resources', '../../neoforge/src/main/resources'])
         exclude 'META-INF/**'
     }
 }
@@ -39,7 +39,7 @@ processResources {
 }
 
 jar {
-    from('../LICENSE')
+    from('../../LICENSE')
 }
 
 tasks.withType(JavaCompile).configureEach {

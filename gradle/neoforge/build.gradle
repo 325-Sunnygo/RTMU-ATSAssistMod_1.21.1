@@ -1,0 +1,31 @@
+//RTMU-ATSAssistMod_1.21.1 — 本家 ATSAssistMod (jp.kaiz.atsassistmod, GPL-3.0, Kaiz_JP) の 1.21.1 移植。
+//RTMU 本体とは別 jar として配布する (RTMU に依存)。
+plugins {
+    id 'java-library'
+}
+
+version = '1.1.1'
+group = 'jp.kaiz.atsassistmod'
+
+base {
+    archivesName = 'RTMU-ATSAssistMod_1.21.1-neoforge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main {
+    java.setSrcDirs(['../../neoforge/src/main/java'])
+    resources.setSrcDirs(['../../neoforge/src/main/resources'])
+}
+
+dependencies {
+    compileOnly files(rootProject.sourceSets.main.compileClasspath)
+    //RTMU 本体のクラス (EntityTrainBase / TrainState 等) をコンパイル参照。
+    //実行時は mods フォルダの RTMU jar が提供する。
+    compileOnly rootProject
+}
+
+jar {
+    from('../../LICENSE')
+}
+
