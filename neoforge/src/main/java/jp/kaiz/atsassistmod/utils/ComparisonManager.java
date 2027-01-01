@@ -176,6 +176,46 @@ public class ComparisonManager {
         }
     }
 
+    public enum Vec3 implements ComparisonBase<jp.ngt.ngtlib.math.Vec3> {
+        EQUAL("==") {
+            @Override
+            public boolean isTrue(jp.ngt.ngtlib.math.Vec3 o0, Object o1) {
+                return o0.equals(o1);
+            }
+        },
+        NOT_EQUAL("!=") {
+            @Override
+            public boolean isTrue(jp.ngt.ngtlib.math.Vec3 o0, Object o1) {
+                return !o0.equals(o1);
+            }
+        };
+
+        private final java.lang.String name;
+
+        Vec3(java.lang.String name) {
+            this.name = name;
+        }
+
+        @Override
+        public abstract boolean isTrue(jp.ngt.ngtlib.math.Vec3 o0, Object o1);
+
+        @Override
+        public java.lang.String getName() {
+            return this.name;
+        }
+
+        @Override
+        public jp.ngt.ngtlib.math.Vec3 parseT(java.lang.String str) {
+            try {
+                java.lang.String[] vecs = str.split(",");
+                return new jp.ngt.ngtlib.math.Vec3(java.lang.Double.parseDouble(vecs[0]), java.lang.Double.parseDouble(vecs[1]),
+                        java.lang.Double.parseDouble(vecs[2]));
+            } catch (Exception e) {
+                return new jp.ngt.ngtlib.math.Vec3(0, 0, 0);
+            }
+        }
+    }
+
     public enum Boolean implements ComparisonBase<java.lang.Boolean> {
         TRUE("==True") {
             @Override

@@ -31,7 +31,7 @@ public class IFTTTBlockEntity extends BlockEntity {
     private final List<IFTTTContainer> thatList = new ArrayList<>();
     private boolean anyMatch;
 
-    /** 前 tick で条件成立していたか (本家 notFirst)。保存しない。 */
+    /** 前 tick で条件成立していたか (本家 notFirst)。本家と同じく保存する。 */
     private boolean notFirst;
     private int redStoneOutput;
 
@@ -49,6 +49,10 @@ public class IFTTTBlockEntity extends BlockEntity {
         List<EntityTrainBase> trains = level.getEntitiesOfClass(EntityTrainBase.class, box);
         EntityTrainBase train = trains.isEmpty() ? null : trains.get(0);
 
+        // 条件か動作が無ければ何もしない (本家)
+        if (tile.thisList.isEmpty() || tile.thatList.isEmpty()) {
+            return;
+        }
         boolean match = tile.anyMatch
                 ? tile.thisList.stream().anyMatch(c -> ((IFTTTContainer.This) c).isCondition(tile, train))
                 : tile.thisList.stream().allMatch(c -> ((IFTTTContainer.This) c).isCondition(tile, train));
@@ -145,6 +149,8 @@ public class IFTTTBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.anyMatch = tag.getBoolean("AnyMatch");
+        this.notFirst = tag.getBoolean("NotFirst");
+        this.redStoneOutput = tag.getInt("RedStoneOutput");
         this.thisList.clear();
         this.thatList.clear();
         readList(tag.getList("ThisList", Tag.TAG_COMPOUND), this.thisList);
@@ -164,6 +170,8 @@ public class IFTTTBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putBoolean("AnyMatch", this.anyMatch);
+        tag.putBoolean("NotFirst", this.notFirst);
+        tag.putInt("RedStoneOutput", this.redStoneOutput);
         tag.put("ThisList", writeList(this.thisList));
         tag.put("ThatList", writeList(this.thatList));
     }

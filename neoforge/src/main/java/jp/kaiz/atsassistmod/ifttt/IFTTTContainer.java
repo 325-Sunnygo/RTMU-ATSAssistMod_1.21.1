@@ -29,8 +29,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -489,8 +489,12 @@ public abstract class IFTTTContainer {
                 public void setDataType(DataType dataType) {
                     this.dataType = dataType;
                     switch (dataType) {
+                        case HEX:
                         case INT:
                             this.comparisonType = ComparisonManager.Integer.EQUAL;
+                            break;
+                        case VEC:
+                            this.comparisonType = ComparisonManager.Vec3.EQUAL;
                             break;
                         case DOUBLE:
                             this.comparisonType = ComparisonManager.Double.EQUAL;
@@ -573,6 +577,12 @@ public abstract class IFTTTContainer {
                     jp.ngt.rtm.modelpack.state.DataMap dataMap = resourceState.getDataMap();
                     Object dv;
                     switch (this.dataType) {
+                        case HEX:
+                            dv = dataMap.getHex(this.key);
+                            break;
+                        case VEC:
+                            dv = dataMap.getVec(this.key);
+                            break;
                         case INT:
                             dv = dataMap.getInt(this.key);
                             break;
@@ -720,6 +730,7 @@ public abstract class IFTTTContainer {
                             .filter(obj -> !(obj instanceof EntityVehiclePart))
                             .filter(obj -> !(obj instanceof EntityBogie))
                             .filter(obj -> !(obj instanceof ItemEntity))
+                            .filter(obj -> !(obj instanceof jp.ngt.rtm.entity.EntityInstalledObject))
                             .filter(obj -> !(obj.getVehicle() instanceof EntityTrainBase))
                             .filter(obj -> !(obj.getVehicle() instanceof EntityVehiclePart))
                             .count() > 0;
@@ -1052,22 +1063,26 @@ public abstract class IFTTTContainer {
                     }
                 }
 
+                /** 読めない名前は null */
+                private static BlockState blockState(String text) {
+                    try {
+                        return text == null || text.isBlank() ? null : net.minecraft.commands.arguments.blocks.BlockStateParser
+                                .parseForBlock(BuiltInRegistries.BLOCK.asLookup(), text.trim(), false).blockState();
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException unknown) {
+                        return null;
+                    }
+                }
+
                 @Override
                 public void doThat(IFTTTBlockEntity tile, EntityTrainBase train, boolean first) {
                     if (!this.once || first) {
                         Level level = tile.getLevel();
                         for (Entry entry : this.posList) {
-                            ResourceLocation id = ResourceLocation.tryParse(
-                                    entry.blockId() == null ? "" : entry.blockId().trim());
-                            if (id == null) {
-                                continue;
+                            // 本家は番号とメタデータ。今は名前で、[ ] で状態も書ける
+                            BlockState state = blockState(entry.blockId());
+                            if (state != null) {
+                                level.setBlock(new BlockPos(entry.x(), entry.y(), entry.z()), state, 3);
                             }
-                            Block block = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
-                            if (block == null) {
-                                continue;
-                            }
-                            level.setBlock(new BlockPos(entry.x(), entry.y(), entry.z()),
-                                    block.defaultBlockState(), 3);
                         }
                     }
                 }
@@ -1187,6 +1202,14 @@ public abstract class IFTTTContainer {
                                 break;
                             case STRING:
                                 dataMap.setString(this.key, this.value, 1);
+                                break;
+                            case VEC:
+                                String[] vecs = this.value.split(",");
+                                dataMap.setVec(this.key, new jp.ngt.ngtlib.math.Vec3(Double.parseDouble(vecs[0]),
+                                        Double.parseDouble(vecs[1]), Double.parseDouble(vecs[2])), 1);
+                                break;
+                            case HEX:
+                                dataMap.setHex(this.key, Integer.parseInt(this.value), 1);
                                 break;
                             default:
                                 break;
