@@ -1,7 +1,7 @@
 # RTMU-ATSAssistMod_1.21.1
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62b47a)](https://www.minecraft.net/)
-[![RTMUnofficial](https://img.shields.io/badge/RTMUnofficial-1.1.1%EF%BD%9E-ffb6ca)](https://github.com/325-Sunnygo/RealTrainModUnofficial)
+[![RTMUnofficial](https://img.shields.io/badge/RTMUnofficial-1.1.2%EF%BD%9E-ffb6ca)](https://github.com/325-Sunnygo/RealTrainModUnofficial)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1%EF%BD%9E-e07a2e)](https://neoforged.net/)
 [![Fabric](https://img.shields.io/badge/Fabric-0.16.14%EF%BD%9E-c6a97a)](https://fabricmc.net/)
 [![Release](https://img.shields.io/github/v/release/325-Sunnygo/RTMU-ATSAssistMod_1.21.1?label=Release&color=2ea44f)](https://github.com/325-Sunnygo/RTMU-ATSAssistMod_1.21.1/releases/latest)
@@ -64,8 +64,8 @@ Use it while riding a train to edit its DataMap.
 
 ## 導入方法 / How to install
 
-[RTMU本体](https://github.com/325-Sunnygo/RealTrainModUnofficial) **1.1.1以降**を導入した状態で、共通版の `.jar` を同じ `mods` フォルダに入れます。<br>
-Install [RealTrainModUnofficial](https://github.com/325-Sunnygo/RealTrainModUnofficial) **1.1.1 or later** first, then put the universal `.jar` into the same `mods` folder.
+[RTMU本体](https://github.com/325-Sunnygo/RealTrainModUnofficial) **1.1.2以降**を導入した状態で、共通版の `.jar` を同じ `mods` フォルダに入れます。<br>
+Install [RealTrainModUnofficial](https://github.com/325-Sunnygo/RealTrainModUnofficial) **1.1.2 or later** first, then put the universal `.jar` into the same `mods` folder.
 
 - NeoForge / Fabric 共通版 / Universal : `RTMU-ATSAssistMod_1.21.1-universal-x.x.x.jar`（Fabric ※1）
 

@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/kaiz-jp/ATSAssistMod"
 
 [[mods]]
 modId="atsassistmod"
-version="1.21.1-1.1.1"
+version="1.21.1-1.1.2"
 displayName="RTMU-ATSAssistMod_1.21.1"
 # 本家 ATSAssistMod (1.7.10) の開発者をそのまま継承
 authors="Kaiz_JP"
@@ -29,6 +29,6 @@ description='''ATSAssistMod — ATS/ATC 保安装置アシスト (地上子・�
 [[dependencies.atsassistmod]]
     modId="realtrainmodunofficial"
     type="required"
-    versionRange="[1.0,)"
+    versionRange="[1.1.2,)"
     ordering="AFTER"
     side="BOTH"

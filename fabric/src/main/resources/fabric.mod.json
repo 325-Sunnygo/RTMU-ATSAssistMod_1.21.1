@@ -22,6 +22,6 @@
     "fabric-api": "*",
     "minecraft": "1.21.1",
     "java": ">=21",
-    "realtrainmodunofficial": "*"
+    "realtrainmodunofficial": ">=1.1.2"
   }
 }
